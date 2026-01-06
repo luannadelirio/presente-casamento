@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎁 Presente Especial - Samira & Bernardo</title>
+    <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --ios-blue: #007AFF;
+            --ios-green: #34C759;
+            --ios-red: #FF3B30;
+            --ios-orange: #FF9500;
+            --ios-yellow: #FFCC00;
+            --ios-gray: #8E8E93;
+            --ios-light-gray: #F2F2F7;
+            --ios-bg: #000000;
+            --ios-card: #1C1C1E;
+            --ios-text: #FFFFFF;
+            --ios-text-secondary: #EBEBF5;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0A0A0A 0%, #1A1A2E 100%);
+            color: var(--ios-text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            background: rgba(28, 28, 30, 0.8);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h2 {
+            font-size: 22px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--ios-text-secondary);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--ios-gray);
+            font-size: 16px;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .pixel-art-container {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .pixel-art {
+            width: 200px;
+            height: 200px;
+            image-rendering: pixelated;
+            image-rendering: -moz-crisp-edges;
+            image-rendering: crisp-edges;
+        }
+
+        .btn {
+            background: var(--ios-blue);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            padding: 16px 30px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 122, 255, 0.3);
+        }
+
+        .btn:hover {
+            background: #0051D5;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 122, 255, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0px);
+        }
+
+        .btn-success {
+            background: var(--ios-green);
+            box-shadow: 0 4px 15px rgba(52, 199, 89, 0.3);
+        }
+
+        .btn-success:hover {
+            background: #28A745;
+        }
+
+        .question-container {
+            margin: 25px 0;
+        }
+
+        .question-text {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--ios-text);
+            text-align: center;
+        }
+
+        .answer-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            border-radius: 12px;
+            padding: 14px 20px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            width: 100%;
+            margin: 8px 0;
+            transition: all 0.2s ease;
+            text-align: left;
+        }
+
+        .answer-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--ios-blue);
+            transform: translateX(5px);
+        }
+
+        .answer-btn.correct {
+            background: var(--ios-green);
+            border-color: var(--ios-green);
+            animation: pulse 0.5s ease;
+        }
+
+        .answer-btn.incorrect {
+            background: var(--ios-red);
+            border-color: var(--ios-red);
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--ios-blue), var(--ios-green));
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+
+        .score {
+            text-align: center;
+            font-size: 48px;
+            font-weight: 700;
+            margin: 30px 0;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .warning-box {
+            background: rgba(255, 149, 0, 0.15);
+            border: 2px solid var(--ios-orange);
+            border-radius: 14px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .warning-box h3 {
+            color: var(--ios-orange);
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .roulette-container {
+            position: relative;
+            width: 320px;
+            height: 360px;
+            margin: 30px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .roulette-wheel {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            position: relative;
+            transition: transform 5s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+            box-shadow: 
+                0 0 0 12px #8B4513,
+                0 0 0 16px #FFD700,
+                0 10px 40px rgba(0, 0, 0, 0.5),
+                inset 0 0 30px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .roulette-center {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #FFD700 0%, #FFA500 100%);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 100;
+            box-shadow: 
+                0 4px 15px rgba(0, 0, 0, 0.4),
+                inset 0 2px 5px rgba(255, 255, 255, 0.5),
+                inset 0 -2px 5px rgba(0, 0, 0, 0.3);
+            border: 3px solid #8B4513;
+        }
+
+        .roulette-segment {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            top: 0;
+            left: 150px;
+            transform-origin: 0 150px;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+        }
+
+        .roulette-segment-text {
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 16px;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+            line-height: 1.3;
+        }
+
+        .roulette-pointer {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 18px solid transparent;
+            border-right: 18px solid transparent;
+            border-top: 40px solid #FF3B30;
+            z-index: 10;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+        }
+
+        .roulette-pointer::after {
+            content: '';
+            position: absolute;
+            top: -40px;
+            left: -18px;
+            width: 36px;
+            height: 36px;
+            background: #FF3B30;
+            border-radius: 50%;
+            border: 3px solid #C0392B;
+        }
+
+        .roulette-base {
+            width: 180px;
+            height: 35px;
+            background: linear-gradient(to bottom, #8B4513, #654321);
+            border-radius: 10px 10px 5px 5px;
+            margin-top: 5px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+            position: relative;
+        }
+
+        .roulette-base::before {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+        }
+
+        .roulette-dots {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .roulette-dot {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #FFD700;
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+        }
+
+        .final-message {
+            text-align: center;
+            line-height: 1.8;
+            font-size: 18px;
+            margin: 20px 0;
+        }
+
+        .final-message strong {
+            color: var(--ios-yellow);
+            font-size: 22px;
+        }
+
+        .heart {
+            display: inline-block;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+        }
+
+        .couple-answer-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .person-indicator {
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .person-indicator.active {
+            background: var(--ios-blue);
+            box-shadow: 0 4px 15px rgba(0, 122, 255, 0.4);
+        }
+
+        .person-indicator.inactive {
+            background: rgba(255, 255, 255, 0.1);
+            opacity: 0.5;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            h2 {
+                font-size: 18px;
+            }
+            
+            .pixel-art {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .roulette-container {
+                width: 280px;
+                height: 320px;
+            }
+            
+            .roulette-wheel {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .roulette-segment {
+                width: 125px;
+                height: 125px;
+                left: 125px;
+                transform-origin: 0 125px;
+            }
+            
+            .roulette-segment-text {
+                top: 40px;
+                font-size: 13px;
+                width: 100px;
+            }
+            
+            .roulette-center {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .roulette-dots {
+                display: none;
+            }
+            
+            .roulette-base {
+                width: 150px;
+                height: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- TELA INICIAL -->
+        <div id="screen-welcome" class="screen active">
+            <div class="card">
+                <h1>🎁 Presente Especial</h1>
+                <h2>para Samira & Bernardo</h2>
+                
+                <div class="pixel-art-container">
+                    <img src="data:image/png;base64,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" class="pixel-art" alt="Casal pixel art">
+                </div>
+                
+                <p class="subtitle">
+                    Preparem-se para uma missão especial! 
+                    Um jogo interativo cheio de desafios, risadas e uma surpresa no final! ✈️
+                </p>
+                
+                <button class="btn" onclick="startGame()">Iniciar Missão 🚀</button>
+            </div>
+        </div>
+
+        <!-- FASE 1: PERGUNTAS GERAIS -->
+        <div id="screen-phase1" class="screen">
+            <div class="card">
+                <h2>Fase 1: Teste de Conhecimento</h2>
+                <div class="progress-bar">
+                    <div id="progress1" class="progress-fill" style="width: 0%"></div>
+                </div>
+                <div id="question-container"></div>
+            </div>
+        </div>
+
+        <!-- RESULTADO FASE 1 -->
+        <div id="screen-phase1-result" class="screen">
+            <div class="card">
+                <h1>📊 Resultado - Fase 1</h1>
+                <div class="score" id="phase1-score">0%</div>
+                <p id="phase1-message" class="subtitle"></p>
+                <button class="btn btn-success" onclick="showScreen('screen-transition')">Avançar para Fase do Casal 💑</button>
+            </div>
+        </div>
+
+        <!-- TRANSIÇÃO PARA FASE 2 -->
+        <div id="screen-transition" class="screen">
+            <div class="card">
+                <h1>⚠️ ATENÇÃO!</h1>
+                <div class="warning-box">
+                    <h3>🎯 Agora é a fase do casal!</h3>
+                    <p style="font-size: 16px; margin-top: 10px; line-height: 1.6;">
+                        <strong>Uma pessoa deve responder sozinha</strong>, sem a outra ver.<br><br>
+                        Depois, o celular deve ser passado para o outro responder <strong>exatamente as mesmas perguntas</strong>.<br><br>
+                        Vamos ver se vocês estão operando em <strong>perfeita formação</strong>! ✈️
+                    </p>
+                </div>
+                <button class="btn" onclick="startPhase2()">Primeira Pessoa Responder</button>
+            </div>
+        </div>
+
+        <!-- FASE 2: PERGUNTAS DO CASAL (PESSOA 1) -->
+        <div id="screen-phase2-p1" class="screen">
+            <div class="card">
+                <h2>Fase do Casal - Pessoa 1</h2>
+                <div class="couple-answer-indicator">
+                    <div class="person-indicator active">Pessoa 1</div>
+                    <div class="person-indicator inactive">Pessoa 2</div>
+                </div>
+                <div class="progress-bar">
+                    <div id="progress2-p1" class="progress-fill" style="width: 0%"></div>
+                </div>
+                <div id="couple-question-container-p1"></div>
+            </div>
+        </div>
+
+        <!-- TRANSIÇÃO PARA PESSOA 2 -->
+        <div id="screen-transition-p2" class="screen">
+            <div class="card">
+                <h2>🔄 Troca de Turno!</h2>
+                <div class="warning-box">
+                    <h3>Passe o celular!</h3>
+                    <p style="font-size: 16px; margin-top: 10px;">
+                        Agora é a vez da <strong>segunda pessoa</strong> responder as mesmas perguntas.<br><br>
+                        <strong>Sem colar, hein!</strong> 👀
+                    </p>
+                </div>
+                <button class="btn" onclick="startPhase2Person2()">Segunda Pessoa Responder</button>
+            </div>
+        </div>
+
+        <!-- FASE 2: PERGUNTAS DO CASAL (PESSOA 2) -->
+        <div id="screen-phase2-p2" class="screen">
+            <div class="card">
+                <h2>Fase do Casal - Pessoa 2</h2>
+                <div class="couple-answer-indicator">
+                    <div class="person-indicator inactive">Pessoa 1</div>
+                    <div class="person-indicator active">Pessoa 2</div>
+                </div>
+                <div class="progress-bar">
+                    <div id="progress2-p2" class="progress-fill" style="width: 0%"></div>
+                </div>
+                <div id="couple-question-container-p2"></div>
+            </div>
+        </div>
+
+        <!-- RESULTADO DO CASAL -->
+        <div id="screen-couple-result" class="screen">
+            <div class="card">
+                <h1>📊 Resultado do Casal</h1>
+                <div class="score" id="couple-score">0%</div>
+                <p id="couple-message" class="subtitle"></p>
+                <button class="btn btn-success" onclick="showRoulette()">Girar a Roleta da Sorte! 🎰</button>
+            </div>
+        </div>
+
+        <!-- ROLETA -->
+        <div id="screen-roulette" class="screen">
+            <div class="card">
+                <h1>🎰 Roleta da Sorte!</h1>
+                <p class="subtitle">Vamos ver qual será o prêmio...</p>
+                
+                <div class="roulette-container">
+                    <div class="roulette-pointer"></div>
+                    <div id="roulette-wheel" class="roulette-wheel"></div>
+                    <div class="roulette-base"></div>
+                </div>
+                
+                <button id="spin-btn" class="btn btn-success" onclick="spinRoulette()">GIRAR! 🎲</button>
+            </div>
+        </div>
+
+        <!-- MENSAGEM FINAL -->
+        <div id="screen-final" class="screen">
+            <div class="card">
+                <h1>🎉 Parabéns!!!</h1>
+                <div class="score">R$ 1.000,00</div>
+                
+                <div class="final-message">
+                    <p style="margin-bottom: 20px;">
+                        <strong>Parabéns, meus queridos!!!</strong>
+                    </p>
+                    
+                    <p style="font-size: 16px; color: var(--ios-gray); margin-bottom: 20px;">
+                        <em>(Óbvio que era uma roleta viciada, ainda não cheguei nesse nível…<br>
+                        quem sabe quando for madrinha de um dos pirralhos 😂)</em>
+                    </p>
+                    
+                    <p style="font-size: 18px; margin-bottom: 15px;">
+                        Desejo a vocês <strong style="color: var(--ios-yellow);">tudo de mais perfeito</strong> que este mundo possa oferecer.
+                    </p>
+                    
+                    <p style="font-size: 18px; margin-bottom: 15px;">
+                        Que vocês sejam <strong style="color: var(--ios-yellow);">muitoooo felizes!!</strong>
+                    </p>
+                    
+                    <p style="font-size: 18px;">
+                        Vocês merecem!! <span class="heart">❤️</span>✨
+                    </p>
+                </div>
+                
+                <div style="margin-top: 30px; padding: 20px; background: rgba(0, 122, 255, 0.1); border-radius: 14px; border: 2px solid var(--ios-blue);">
+                    <p style="margin-bottom: 15px; font-size: 16px;">
+                        Para receber o prêmio, é só clicar no botão e falar com <strong>a pessoa mais legal e gente boa</strong> 😎
+                    </p>
+                    <a href="https://wa.me/5532999254370?text=Oieeeee!%0AMinha%20chave%20Pix%3A%0A" target="_blank" style="text-decoration: none;">
+                        <button class="btn btn-success">Enviar Chave Pix 💰</button>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        
+        // Perguntas Fase 1
+        const phase1Questions = [
+            {
+                question: "Qual é o maior planeta do Sistema Solar?",
+                answers: ["Marte", "Terra", "Júpiter", "Saturno"],
+                correct: 2
+            },
+            {
+                question: "Qual é a capital do Brasil?",
+                answers: ["Brasília", "São Paulo", "Rio de Janeiro", "Salvador"],
+                correct: 0
+            },
+            {
+                question: "Quantos continentes existem no mundo?",
+                answers: ["5", "6", "7", "8"],
+                correct: 2
+            },
+            {
+                question: "Qual órgão do corpo humano bombeia o sangue?",
+                answers: ["Pulmão", "Coração", "Fígado", "Cérebro"],
+                correct: 1
+            },
+            {
+                question: "Quanto é 25% de 200?",
+                answers: ["25", "75", "100", "50"],
+                correct: 3
+            },
+            {
+                question: "O que significa a sigla FAB?",
+                answers: ["Frota Aérea Brasileira", "Força Aérea Brasileira", "Força Armada do Brasil", "Federação Aérea Brasileira"],
+                correct: 1
+            },
+            {
+                question: "Qual é o meio de atuação da Aeronáutica?",
+                answers: ["Terra", "Mar", "Espaço", "Ar"],
+                correct: 3
+            },
+            {
+                question: "Quem é o patrono da Aeronáutica Brasileira?",
+                answers: ["Bartolomeu de Gusmão", "Santos Dumont", "Alberto Santos", "Carlos Chagas"],
+                correct: 1
+            },
+            {
+                question: "Quantas Forças Armadas existem no Brasil?",
+                answers: ["2", "3", "4", "5"],
+                correct: 1
+            },
+            {
+                question: "Qual destes NÃO é um tipo de aeronave?",
+                answers: ["Helicóptero", "Submarino", "Caça", "Avião"],
+                correct: 1
+            },
+            {
+                question: "Qual instrumento é utilizado para medir a altitude de uma aeronave?",
+                answers: ["Velocímetro", "Bússola", "Altímetro", "Giroscópio"],
+                correct: 2
+            },
+            {
+                question: "No contexto militar e organizacional, o que significa 'logística'?",
+                answers: ["Transporte exclusivo de tropas", "Execução direta de missões", "Comunicação entre unidades", "Planejamento e gestão de recursos"],
+                correct: 3
+            },
+            {
+                question: "Qual destes conceitos está mais diretamente ligado à aviação?",
+                answers: ["Atrito", "Refração", "Gravidade", "Sustentação"],
+                correct: 3
+            },
+            {
+                question: "Qual é a principal função de um radar?",
+                answers: ["Medir a velocidade do vento", "Controlar o combustível da aeronave", "Detectar objetos à distância", "Estabilizar o voo"],
+                correct: 2
+            },
+            {
+                question: "Qual destas habilidades é essencial tanto em operações militares quanto na vida a dois?",
+                answers: ["Autoridade", "Disciplina", "Estratégia", "Comunicação"],
+                correct: 3
+            }
+        ];
+
+        // Perguntas do Casal
+        const coupleQuestions = [
+            {
+                question: "Em uma operação doméstica crítica (tipo lavar a louça), quem assume o comando da missão?",
+                answers: ["Samira", "Bernardo"]
+            },
+            {
+                question: "Quem costuma emitir ordens com mais convicção, mesmo sem ter 100% de certeza do plano?",
+                answers: ["Samira", "Bernardo"]
+            },
+            {
+                question: "Em uma missão importante, quem geralmente planeja e quem executa?",
+                answers: ["Samira planeja / Bernardo executa", "Bernardo planeja / Samira executa"]
+            },
+            {
+                question: "Quem é mais rigoroso com horários, regras e checklists?",
+                answers: ["Samira", "Bernardo"]
+            },
+            {
+                question: "Quando algo sai do controle, quem mantém a calma e quem entra em modo 'alerta máximo'?",
+                answers: ["Samira calma / Bernardo alerta", "Bernardo calmo / Samira alerta"]
+            },
+            {
+                question: "Quem acorda primeiro e já está em modo 'operação ativa'?",
+                answers: ["Samira", "Bernardo"]
+            },
+            {
+                question: "Em uma discussão estratégica (sobre onde ir jantar), quem toma a decisão final?",
+                answers: ["Samira", "Bernardo"]
+            },
+            {
+                question: "Quem tem mais habilidade para negociar e convencer o outro?",
+                answers: ["Samira", "Bernardo"]
+            },
+            {
+                question: "Quem é mais provável de esquecer algo importante durante uma missão (tipo as chaves)?",
+                answers: ["Samira", "Bernardo"]
+            },
+            {
+                question: "Em momentos de crise (como quando o Wi-Fi cai), quem resolve o problema técnico?",
+                answers: ["Samira", "Bernardo"]
+            }
+        ];
+
+        let currentPhase1Question = 0;
+        let phase1Score = 0;
+        let currentCoupleQuestion = 0;
+        let person1Answers = [];
+        let person2Answers = [];
+
+        function startGame() {
+            showScreen('screen-phase1');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const container = document.getElementById('question-container');
+            const q = phase1Questions[currentPhase1Question];
+            
+            container.innerHTML = `
+                <div class="question-container">
+                    <div class="question-text">${currentPhase1Question + 1}. ${q.question}</div>
+                    ${q.answers.map((answer, index) => 
+                        `<button class="answer-btn" onclick="checkAnswer(${index})">${answer}</button>`
+                    ).join('')}
+                </div>
+            `;
+            
+            updateProgress('progress1', (currentPhase1Question / phase1Questions.length) * 100);
+        }
+
+        function checkAnswer(index) {
+            const q = phase1Questions[currentPhase1Question];
+            const buttons = document.querySelectorAll('.answer-btn');
+            
+            buttons.forEach((btn, i) => {
+                btn.disabled = true;
+                if (i === q.correct) {
+                    btn.classList.add('correct');
+                    if (i === index) {
+                        phase1Score++;
+                    }
+                } else if (i === index && index !== q.correct) {
+                    btn.classList.add('incorrect');
+                }
+            });
+
+            setTimeout(() => {
+                currentPhase1Question++;
+                if (currentPhase1Question < phase1Questions.length) {
+                    showQuestion();
+                } else {
+                    showPhase1Result();
+                }
+            }, 1500);
+        }
+
+        function showPhase1Result() {
+            const percentage = (phase1Score / phase1Questions.length) * 100;
+            const screen = document.getElementById('screen-phase1-result');
+            const scoreElement = document.getElementById('phase1-score');
+            const messageElement = document.getElementById('phase1-message');
+
+            scoreElement.textContent = `${percentage.toFixed(0)}%`;
+
+            if (percentage >= 60) {
+                messageElement.innerHTML = `
+                    <strong style="color: var(--ios-green);">🎯 Excelente!</strong><br>
+                    Vocês acertaram <strong>${phase1Score} de ${phase1Questions.length}</strong> perguntas!<br>
+                    Conhecimento aprovado para a próxima fase! ✈️
+                `;
+            } else {
+                messageElement.innerHTML = `
+                    <strong style="color: var(--ios-orange);">😅 Eita...</strong><br>
+                    Vocês acertaram apenas <strong>${phase1Score} de ${phase1Questions.length}</strong>.<br>
+                    Nossa… vocês são burros.<br>
+                    Mas vou deixar vocês passarem mesmo assim. 😂
+                `;
+            }
+
+            showScreen('screen-phase1-result');
+        }
+
+        function startPhase2() {
+            showScreen('screen-phase2-p1');
+            currentCoupleQuestion = 0;
+            person1Answers = [];
+            showCoupleQuestion('p1');
+        }
+
+        function showCoupleQuestion(person) {
+            const container = document.getElementById(`couple-question-container-${person}`);
+            const q = coupleQuestions[currentCoupleQuestion];
+            
+            container.innerHTML = `
+                <div class="question-container">
+                    <div class="question-text">${currentCoupleQuestion + 1}. ${q.question}</div>
+                    ${q.answers.map((answer, index) => 
+                        `<button class="answer-btn" onclick="answerCoupleQuestion(${index}, '${person}')">${answer}</button>`
+                    ).join('')}
+                </div>
+            `;
+            
+            updateProgress(`progress2-${person}`, (currentCoupleQuestion / coupleQuestions.length) * 100);
+        }
+
+        function answerCoupleQuestion(index, person) {
+            if (person === 'p1') {
+                person1Answers.push(index);
+            } else {
+                person2Answers.push(index);
+            }
+
+            currentCoupleQuestion++;
+            
+            if (currentCoupleQuestion < coupleQuestions.length) {
+                showCoupleQuestion(person);
+            } else {
+                if (person === 'p1') {
+                    showScreen('screen-transition-p2');
+                } else {
+                    showCoupleResult();
+                }
+            }
+        }
+
+        function startPhase2Person2() {
+            showScreen('screen-phase2-p2');
+            currentCoupleQuestion = 0;
+            person2Answers = [];
+            showCoupleQuestion('p2');
+        }
+
+        function showCoupleResult() {
+            let matches = 0;
+            for (let i = 0; i < person1Answers.length; i++) {
+                if (person1Answers[i] === person2Answers[i]) {
+                    matches++;
+                }
+            }
+
+            const percentage = (matches / coupleQuestions.length) * 100;
+            const scoreElement = document.getElementById('couple-score');
+            const messageElement = document.getElementById('couple-message');
+
+            scoreElement.textContent = `${percentage.toFixed(0)}% de respostas iguais`;
+
+            if (percentage >= 60) {
+                messageElement.innerHTML = `
+                    <strong style="color: var(--ios-green);">🎯 Perfeito!</strong><br>
+                    Vocês estão operando em <strong>perfeita formação</strong>!<br>
+                    A comunicação da missão está impecável! ✈️
+                `;
+            } else {
+                messageElement.innerHTML = `
+                    <strong style="color: var(--ios-orange);">😅 Eita...</strong><br>
+                    Nossa… vocês são burros.<br>
+                    Mas vou deixar vocês rodarem a roleta mesmo assim. 😂
+                `;
+            }
+
+            showScreen('screen-couple-result');
+        }
+
+        function showRoulette() {
+            showScreen('screen-roulette');
+            createRoulette();
+        }
+
+        function createRoulette() {
+            const wheel = document.getElementById('roulette-wheel');
+            const prizes = [
+                { text: 'R$ 1.000,00', color: '#FFD93D' },  // Índice 0 - ALVO
+                { text: 'R$ 10.000,00', color: '#FF6B6B' },
+                { text: 'Jatinho', color: '#4ECDC4' },
+                { text: 'Carro', color: '#95E1D3' },
+                { text: 'Abraço', color: '#AA96DA' },
+                { text: 'Nada', color: '#A8D8EA' }
+            ];
+
+            const segmentAngle = 360 / prizes.length;
+            
+            let html = '';
+            
+            // Criar segmentos
+            prizes.forEach((prize, index) => {
+                const rotation = segmentAngle * index;
+                html += `
+                    <div class="roulette-segment" style="
+                        transform: rotate(${rotation}deg);
+                        background: ${prize.color};
+                    ">
+                        <div class="roulette-segment-text">${prize.text}</div>
+                    </div>
+                `;
+            });
+
+            // Adicionar centro dourado
+            html += '<div class="roulette-center"></div>';
+
+            // Adicionar bolinhas decorativas ao redor
+            html += '<div class="roulette-dots">';
+            for(let i = 0; i < 24; i++) {
+                const angle = (360 / 24) * i;
+                const radius = 138;
+                const x = 150 + radius * Math.cos(angle * Math.PI / 180);
+                const y = 150 + radius * Math.sin(angle * Math.PI / 180);
+                html += `<div class="roulette-dot" style="left: ${x-4}px; top: ${y-4}px;"></div>`;
+            }
+            html += '</div>';
+            
+            wheel.innerHTML = html;
+        }
+
+        function spinRoulette() {
+            const wheel = document.getElementById('roulette-wheel');
+            const spinBtn = document.getElementById('spin-btn');
+            
+            spinBtn.disabled = true;
+            spinBtn.textContent = 'Girando...';
+
+            // R$ 1.000,00 está no índice 0 (primeira posição)
+            const targetIndex = 0;
+            const numberOfSegments = 6; // Agora temos 6 segmentos
+            const segmentAngle = 360 / numberOfSegments; // 60 graus por segmento
+            
+            // O ponteiro aponta para o topo (0 graus)
+            // Queremos que o CENTRO do segmento 0 fique alinhado com o ponteiro
+            // Segmento 0 começa em 0° e vai até 60°, o centro está em 30°
+            const targetAngle = -(targetIndex * segmentAngle) - (segmentAngle / 2);
+            
+            // 5 voltas completas (1800°) + ângulo alvo
+            const totalRotation = 1800 + targetAngle;
+            
+            wheel.style.transform = `rotate(${totalRotation}deg)`;
+
+            setTimeout(() => {
+                showScreen('screen-final');
+            }, 5500);
+        }
+
+        function updateProgress(id, percent) {
+            document.getElementById(id).style.width = percent + '%';
+        }
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        // Inicializar pixel art ao carregar
+        window.onload = () => {
+            
+        };
+    </script>
+</body>
+</html>
